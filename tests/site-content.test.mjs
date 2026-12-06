@@ -98,7 +98,7 @@ test('defines the Traditional Chinese HTML page contract', async () => {
   assert.match(html, /<html\s+lang=["']zh-Hant["']>/i);
   assert.match(html, /<meta\s+charset=["']UTF-8["']\s*\/?>/i);
   assert.match(html, /<meta\s+name=["']viewport["']\s+content=["']width=device-width, initial-scale=1["']\s*\/?>/i);
-  assert.match(html, /<link\s+rel=["']stylesheet["']\s+href=["']styles\.css\?v=20260725-10["']\s*\/?>/i);
+  assert.match(html, /<link\s+rel=["']stylesheet["']\s+href=["']styles\.css\?v=20261120-1["']\s*\/?>/i);
   assert.match(html, /<title>[^<]+<\/title>/i);
   assert.match(html, /<meta\s+property=["']og:image["']\s+content=["']assets\/images\/hero-parent-child\.webp["']/i);
   assert.equal((html.match(/<h1\b/gi) ?? []).length, 1);
@@ -106,8 +106,8 @@ test('defines the Traditional Chinese HTML page contract', async () => {
 });
 
 test('loads the warm stylesheet cache key on every public page', async () => {
-  for (const page of ['index.html', 'gift.html', 'navigator.html', 'refund.html']) {
-    assert.match(await read(page), /<link\s+rel=["']stylesheet["']\s+href=["']styles\.css\?v=20260725-10["']\s*\/?>/i, `${page} should load the warm stylesheet cache key`);
+  for (const page of ['index.html', 'gift.html', 'apply.html', 'payment.html', 'navigator.html', 'refund.html']) {
+    assert.match(await read(page), /<link\s+rel=["']stylesheet["']\s+href=["']styles\.css\?v=20261120-1["']\s*\/?>/i, `${page} should load the warm stylesheet cache key`);
   }
 });
 
@@ -131,7 +131,8 @@ const expectedSectionText = {
     '看見孩子獨特的宇宙',
     '每個父母都想給孩子最好，只是不知道什麼才是最好。',
     '《親子成長指南》是什麼？',
-    '進入官方 LINE',
+    '看看方案與申請方式',
+    '為自己的孩子申請',
   ],
   concerns: [
     '你是否也有這些困惑？',
@@ -169,11 +170,11 @@ const expectedSectionText = {
     '建議誤差不超過30分鐘，以確保分析準確性',
     '出生地點',
     '提供城市即可，用於建立完整的節奏分析',
-    '孩子姓名',
-    '可使用暱稱，完成個人化內容',
-    '父母資料',
-    '選填，用於更完整的關係互動分析',
-    '資料用於製作本次客製指南；可識別資料依《安心購買與服務說明》所載期限保存與刪除。',
+    '孩子暱稱',
+    '請填孩子暱稱，不用填真名',
+    '照顧者資料',
+    '至少一位家長的完整出生資料為必要資料，用於關係互動分析',
+    '聯絡資料（Email、LINE 暱稱、發票寄送地址、統編）會在指南交付後 90 天刪除。孩子和照顧者的暱稱與出生資料會保存、不設到期日，用於製作與去識別化研究。你隨時可以查詢、更正或申請刪除。詳見《安心購買與服務說明》 。',
   ],
   deliverables: [
     '你將得到什麼？',
@@ -239,7 +240,7 @@ const expectedSectionText = {
     '懂，是比愛更深刻的慈悲。',
     '孩子從來不是「不懂事」，只是用另一種節奏生活。這份指南，讓你能用他的節奏靠近、理解、擁抱。理解之後，行動自然發生。這就是親子之間的真正靠近。',
     '《親子成長指南》，獻給願意陪孩子一起成長的大人。',
-    '進入官方 LINE',
+    '看看方案與申請方式',
     '看看送禮方式',
   ],
 };
@@ -288,7 +289,7 @@ test('groups the story into one semantic brand journey without decorative chapte
 });
 
 test('uses professional semantic content patterns and consistent static chrome', async () => {
-  const publicPages = await Promise.all(['index.html', 'gift.html', 'navigator.html', 'refund.html'].map(read));
+  const publicPages = await Promise.all(['index.html', 'gift.html', 'apply.html', 'payment.html', 'navigator.html', 'refund.html'].map(read));
   const homepage = publicPages[0];
   for (const marker of [
     'class="brand-story"',
@@ -344,7 +345,7 @@ test('uses current customer-facing metadata for navigator and assurance routes',
   assert.match(refund, /<title>安心購買與服務說明｜赫爾墨斯的小宇宙<\/title>/i);
   assert.match(
     refund,
-    /<meta\s+name=["']description["']\s+content=["']安心了解親子成長指南的購買、製作、交付、可識別資料保存與刪除，以及聯絡與狀態處理方式。["']/i,
+    /<meta\s+name=["']description["']\s+content=["']安心了解親子成長指南的申請、付款、製作、交付、資料保存，以及取消、退款與聯絡方式。["']/i,
   );
 });
 
@@ -394,8 +395,9 @@ test('retains every original Gamma section structure', async () => {
   assert.equal((transformation.match(/<li\b/gi) ?? []).length, 3);
   assert.equal((testimonials.match(/<figure\b/gi) ?? []).length, 3);
   assert.equal((method.match(/<li\b/gi) ?? []).length, 4);
-  assert.equal((closing.match(new RegExp(lineUrl, 'g')) ?? []).length, 1);
-  assert.equal((closing.match(/href="gift\.html"/g) ?? []).length, 1);
+  assert.equal((closing.match(new RegExp(lineUrl, 'g')) ?? []).length, 0);
+  assert.equal((closing.match(/href="gift\.html#gift-plans"/g) ?? []).length, 1);
+  assert.equal((closing.match(/href="gift\.html#gift-journey-title"/g) ?? []).length, 1);
 });
 
 test('retains the complete exact comparison-table cell copy', async () => {
@@ -420,6 +422,6 @@ test('identifies comparison table column and row headers for assistive technolog
 test('retains the exact visible site chrome copy', async () => {
   const html = await read('index.html');
   assert.equal(visibleText(html.match(/<a\b[^>]*class="skip-link"[\s\S]*?<\/a>/i)?.[0] ?? ''), '跳到主要內容');
-  assert.equal(visibleText(html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] ?? ''), '指南介紹 送一份祝福 導航者 安心購買 官方 LINE');
+  assert.equal(visibleText(html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] ?? ''), '指南介紹 送一份祝福 導航者 安心購買 官方 LINE 為自己的孩子申請');
   assert.equal(visibleText(html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? ''), '赫爾墨斯的小宇宙 ，由星學會運營。 星學會有限公司｜統一編號 69708677 astrokidsguide@gmail.com ｜官方 LINE ｜安心購買與服務說明');
 });

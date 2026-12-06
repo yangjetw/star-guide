@@ -31,8 +31,8 @@ test('describes the gift as a path toward understanding, reconciliation, and fam
   assert.ok(!html.includes('點星者促成理解開始；真正使用指南陪伴孩子的父母，將成為自己家庭的領航者。'));
 });
 
-test('publishes four semantic pages with consistent seller disclosure', async () => {
-  for (const page of pages) {
+test('publishes six semantic pages with consistent seller disclosure', async () => {
+  for (const page of [...pages, 'apply.html', 'payment.html']) {
     assert.ok(existsSync(new URL(page, root)), `${page} must exist`);
     const html = await readPage(page);
     assert.equal((html.match(/<h1\b/gi) ?? []).length, 1);
@@ -42,7 +42,7 @@ test('publishes four semantic pages with consistent seller disclosure', async ()
   }
 });
 
-test('uses LINE as a self-service purchase channel instead of a general inquiry prompt', async () => {
+test('keeps LINE as a contact channel, not a purchase path', async () => {
   const [home, gift, navigator, refund] = await Promise.all(pages.map(readPage));
 
   for (const html of [home, gift, navigator, refund]) {
@@ -52,17 +52,23 @@ test('uses LINE as a self-service purchase channel instead of a general inquiry 
     assert.match(footer, new RegExp(lineUrl));
   }
 
-  assert.match(home, /進入官方 LINE/);
+  assert.match(home, /看看方案與申請方式/);
+  assert.match(home, /為自己的孩子申請/);
 
   const assurance = gift.match(/<section\b[^>]*class=["'][^"']*\bgift-assurance\b[^"']*["'][\s\S]*?<\/section>/i)?.[0] ?? '';
-  assert.match(assurance, new RegExp(lineUrl));
+  assert.match(assurance, /href="apply\.html#gift-flow"/);
+  assert.doesNotMatch(assurance, new RegExp(lineUrl));
   assert.doesNotMatch(assurance, /\beyebrow\b/i);
   assert.ok(assurance.includes('孩子的出生時間必須可以確認，建議誤差不超過 30 分鐘；若無法確認，請勿購買。'));
-  assert.ok(assurance.includes('加入 LINE 完成購買'));
+  assert.ok(assurance.includes('填寫送禮申請'));
 
   const pricing = gift.match(/<section\b[^>]*id=["']gift-plans["'][\s\S]*?<\/section>/i)?.[0] ?? '';
-  assert.equal((pricing.match(/前往 LINE 選購/g) ?? []).length, 3);
-  assert.ok(gift.includes('加入官方 LINE，依選單選擇方案並自行完成購買。'));
+  assert.equal((pricing.match(/填寫送禮申請/g) ?? []).length, 3);
+  for (const retired of ['前往 LINE 選購', '加入 LINE 完成購買', '依選單選擇方案並自行完成購買']) {
+    assert.ok(!gift.includes(retired), `${retired} must not appear: LINE is not on the purchase path`);
+    assert.ok(!refund.includes(retired), `${retired} must not appear: LINE is not on the purchase path`);
+  }
+  assert.ok(gift.includes('10 份以上的送禮需求，價格依五份方案價格推算；請到'));
 
   for (const phrase of ['洽詢購買', '客服陪伴', '有問題請詢問', '填寫前有疑問']) {
     assert.ok(!home.includes(phrase), `${phrase} must not appear on the homepage`);
@@ -78,10 +84,10 @@ test('publishes the approved gift prices and approval-safe calls to action', asy
   for (const quantity of ['1 \u4efd', '2 \u4efd', '5 \u4efd']) assert.ok(html.includes(quantity), quantity + ' must be disclosed');
   assert.ok(html.includes('10 \u4efd\u4ee5\u4e0a\u7684\u9001\u79ae\u9700\u6c42'));
   const purchaseCtas = anchors(html)
-    .filter((anchor) => anchor.replace(/<[^>]+>/g, '').includes('前往 LINE 選購'));
-  assert.equal(purchaseCtas.length, 3);
-  for (const anchor of purchaseCtas) assert.match(anchor, /href=["']https:\/\/lin\.ee\/gMMpzNy["']/i);
-  assert.doesNotMatch(html, /\u532f\u6b3e|\u7acb\u5373\u4ed8\u6b3e|\u8857\u53e3\u4ed8\u6b3e|\u4ee3\u6536|\u8f49\u5e33\u7e73\u8cbb|LINE Bank|\u865b\u64ec\u5e33\u865f/i);
+    .filter((anchor) => anchor.replace(/<[^>]+>/g, '').includes('填寫送禮申請'));
+  assert.equal(purchaseCtas.length, 4);
+  for (const anchor of purchaseCtas) assert.match(anchor, /href=["']apply\.html#gift-flow["']/i);
+  assert.doesNotMatch(html, /立即付款|代收|轉帳繳費|LINE Bank|虛擬帳號/i);
 });
 
 test('presents the public gift-card brand and complete delivery contents', async () => {
@@ -89,10 +95,10 @@ test('presents the public gift-card brand and complete delivery contents', async
   assert.match(html, /<title>送一份真正懂孩子的禮物[^<]*<\/title>/);
   assert.match(html, /<h1\b[^>]*>送一份真正懂孩子的禮物<\/h1>/);
   for (const item of [
-    '由購買者轉送的電子禮物資訊',
-    '收禮者專屬的申請指引',
-    '客製 PDF 指南',
-    'Email 與官方 LINE 協助',
+    '簡短的送禮申請，以及附有邀請碼和街口支付 TWQR 付款說明的確認信',
+    '給收禮家長填寫製作資料的連結',
+    '資料到齊後約 14 天內完成的客製指南',
+    '指南寄給收禮家長，並通知送禮人；發票開給送禮人',
   ]) assert.ok(html.includes(item), `${item} must be disclosed`);
 });
 
@@ -102,8 +108,8 @@ test('presents the purchaser as a 點星者 and explains the recipient journey',
     '點星者',
     '你送出的不只是一份指南，而是為一個家庭點亮理解的起點。',
     '選擇送禮方案',
-    '轉送電子禮物資訊',
-    '收禮的父母提供製作資料',
+    '完成付款並轉出填表連結',
+    '收禮家長提供製作資料',
     '取得專屬的客製指南',
   ]) assert.ok(html.includes(phrase), `${phrase} must be disclosed`);
 });
@@ -114,10 +120,9 @@ test('explains purchase, delivery, privacy, paper invoices, and support without 
     '服務流程與資料保護原則',
     '星學會有限公司',
     '目前開立紙本統一發票',
-    '客製 PDF 指南製作與交付',
-    '可識別的申請與出生資料原則上保存至指南交付後 90 日，期滿刪除；依法應保存的訂單、付款與發票資料不在此限。',
-    '購買前',
-    '開始製作後',
+    '只有聯絡資料（Email、LINE 暱稱、發票寄送地址、統編）會在指南交付後 90 天刪除。孩子和照顧者的暱稱與出生資料會保存、不設到期日，用於製作與去識別化研究。',
+    '付款前',
+    '付款後',
     'astrokidsguide@gmail.com',
     '官方 LINE',
   ]) assert.ok(html.includes(phrase), `${phrase} must be disclosed`);

@@ -1385,3 +1385,47 @@ tbody tr:last-child td {
     scroll-behavior: auto !important;
   }
 }
+
+/* 購買流程（apply／payment／告知框） */
+.notice-cooling{border-left:4px solid #c9a24a;padding:.6rem .9rem;background:rgba(201,162,74,.12);border-radius:4px;margin:1rem 0}
+.pay-qr{margin:1rem auto;text-align:center;max-width:360px}
+.pay-qr img{display:block;width:100%;height:auto;margin:0 auto;border-radius:12px;background:#fff}
+.pay-qr figcaption{margin-top:.5rem;font-weight:600}
+.consent-quote{border-left:3px solid rgba(127,127,127,.5);padding:.4rem .9rem;margin:1rem 0;font-size:.95em;opacity:.95}
+
+/* 自用申請入口、頁尾連結不斷行 */
+.site-nav .nav-apply {
+  order: 1;
+  padding-inline: 16px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  color: var(--color-gold);
+}
+
+.site-nav .nav-line {
+  order: 2;
+}
+
+.site-nav .nav-apply[aria-current="page"]::after {
+  display: none;
+}
+
+.button-outline {
+  border-color: var(--color-gold);
+  background: transparent;
+  color: var(--color-gold);
+}
+
+.site-footer a {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .site-nav .nav-apply {
+    min-height: 40px;
+    padding-inline: 6px;
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
