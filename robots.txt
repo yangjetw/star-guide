@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /star-guide/payment.html
+
+Sitemap: https://yangjetw.github.io/star-guide/sitemap.xml

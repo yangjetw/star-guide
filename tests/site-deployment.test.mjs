@@ -25,6 +25,30 @@ test('stages every public HTML route in the GitHub Pages artifact', async () => 
   }
 });
 
+test('publishes robots.txt and a sitemap that omits the payment page', async () => {
+  const workflow = await readFile(new URL('.github/workflows/pages.yml', root), 'utf8');
+  const stagingStep = workflow.match(/- name: Build a clean Pages artifact[\s\S]*?(?=\n\s+- name:)/)?.[0] ?? '';
+  assert.match(stagingStep, /\brobots\.txt\b/);
+  assert.match(stagingStep, /\bsitemap\.xml\b/);
+
+  const robots = await readFile(new URL('robots.txt', root), 'utf8');
+  assert.match(robots, /^User-agent:\s*\*/m);
+  assert.match(robots, /^Allow:\s*\/\s*$/m);
+  assert.match(robots, /^Disallow:\s*\/star-guide\/payment\.html\s*$/m);
+  assert.match(robots, /^Sitemap:\s*https:\/\/yangjetw\.github\.io\/star-guide\/sitemap\.xml\s*$/m);
+
+  const sitemap = await readFile(new URL('sitemap.xml', root), 'utf8');
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(locations, [
+    'https://yangjetw.github.io/star-guide/',
+    'https://yangjetw.github.io/star-guide/gift.html',
+    'https://yangjetw.github.io/star-guide/apply.html',
+    'https://yangjetw.github.io/star-guide/navigator.html',
+    'https://yangjetw.github.io/star-guide/refund.html',
+  ]);
+  assert.equal(sitemap.includes('payment.html'), false);
+});
+
 test('documents the public/private fulfilment boundary', async () => {
   const readme = await readFile(new URL('README.md', root), 'utf8');
   assert.ok(readme.includes('公開網站不揭露兌換碼格式、發行分類或贈送用的私人入口'));

@@ -111,7 +111,11 @@ test('presents the purchaser as a 點星者 and explains the recipient journey',
     '完成付款並轉出填表連結',
     '收禮家長提供製作資料',
     '取得專屬的客製指南',
+    '五個生命中的牽絆，都能擁有一份專屬指南。',
+    '點進申請說明並填寫簡短送禮申請',
+    '再把付款截圖和邀請碼回覆確認信或傳到官方 LINE，方便我們核對。',
   ]) assert.ok(html.includes(phrase), `${phrase} must be disclosed`);
+  assert.equal(html.includes('都有擁有'), false);
 });
 test('explains purchase, delivery, privacy, paper invoices, and support without internal operations', async () => {
   const html = await readPage('refund.html');
@@ -134,6 +138,17 @@ test('explains purchase, delivery, privacy, paper invoices, and support without 
     '孩子的出生資料將僅用於確認申請、製作內容與交付指南。',
     '指南交付後如另行邀請參與回饋或研究',
   ]) assert.equal(html.includes(phrase), false, `${phrase} must be removed`);
+  const privacy = html.match(/<section\b[^>]*id=["']privacy-title["'][\s\S]*?<\/section>/i)?.[0]
+    ?? html.match(/<section\b[^>]*aria-labelledby=["']privacy-title["'][\s\S]*?<\/section>/i)?.[0]
+    ?? '';
+  assert.match(privacy, /你隨時可以要求查詢、複製、更正、停止使用或刪除資料/);
+  assert.equal((privacy.match(/你隨時可以/g) ?? []).length, 1, 'privacy rights must be stated once');
+  assert.doesNotMatch(privacy, /你隨時可以查詢、更正或申請刪除/);
+  assert.match(privacy, /去識別化後的資料不再是個人資料，可能保留統計/);
+  assert.match(privacy, /本平台得將去識別化後之統計數據用於公開行銷或商業報告/);
+  assert.match(privacy, /依法應保存的訂單、付款與發票資料不在此限/);
+  assert.match(privacy, /mailto:astrokidsguide@gmail\.com/);
+  assert.match(privacy, /https:\/\/lin\.ee\/gMMpzNy/);
   const contactSection = html.match(/<section\b[^>]*class=["'][^"']*\bservice-contact\b[^"']*["'][\s\S]*?<\/section>/i)?.[0] ?? '';
   assert.match(contactSection, /<h2\b[^>]*>需要協助時，請直接聯絡我們<\/h2>/i);
   assert.doesNotMatch(contactSection, /<p\b/i);
@@ -199,9 +214,22 @@ test('defines the navigator role and service boundaries without unsupported clai
 
 
 test('keeps internal fulfilment rules out of every public page', async () => {
-  const corpus = (await Promise.all(pages.map(readPage))).join('\n');
+  const publicPages = ['index.html', 'gift.html', 'apply.html', 'payment.html', 'navigator.html', 'refund.html'];
+  const htmlByPage = new Map(await Promise.all(publicPages.map(async (page) => [page, await readPage(page)])));
+  const corpus = [...htmlByPage.values()].join('\n');
   for (const pattern of forbiddenPublicOperations) assert.doesNotMatch(corpus, pattern);
-  assert.doesNotMatch(corpus, /<form\b|<iframe\b|<script\b/i);
+  assert.doesNotMatch(corpus, /<form\b|<iframe\b/i);
+  assert.doesNotMatch(corpus, /<script\b(?![^>]*type=["']application\/ld\+json["'])/i);
+  for (const [page, html] of htmlByPage) {
+    const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) ?? [];
+    if (page === 'index.html') {
+      assert.equal(scripts.length, 1, 'the homepage may publish one JSON-LD block');
+      assert.match(scripts[0], /^<script\s+type=["']application\/ld\+json["']>/i);
+      assert.doesNotMatch(scripts[0], /\bsrc\s*=|javascript:/i);
+    } else {
+      assert.equal(scripts.length, 0, `${page} must not include a script`);
+    }
+  }
 });
 
 test('allows only approved destinations for every public external link', async () => {

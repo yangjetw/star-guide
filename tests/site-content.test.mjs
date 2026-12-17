@@ -100,7 +100,7 @@ test('defines the Traditional Chinese HTML page contract', async () => {
   assert.match(html, /<meta\s+name=["']viewport["']\s+content=["']width=device-width, initial-scale=1["']\s*\/?>/i);
   assert.match(html, /<link\s+rel=["']stylesheet["']\s+href=["']styles\.css\?v=20261120-1["']\s*\/?>/i);
   assert.match(html, /<title>[^<]+<\/title>/i);
-  assert.match(html, /<meta\s+property=["']og:image["']\s+content=["']assets\/images\/hero-parent-child\.webp["']/i);
+  assert.match(html, /<meta\s+property=["']og:image["']\s+content=["']https:\/\/yangjetw\.github\.io\/star-guide\/assets\/images\/hero-parent-child\.webp["']/i);
   assert.equal((html.match(/<h1\b/gi) ?? []).length, 1);
   assert.ok(css.trim());
 });
@@ -179,7 +179,7 @@ const expectedSectionText = {
   deliverables: [
     '你將得到什麼？',
     '這份指南不只是理論，更是實用的親子溝通工具書。每一頁都經過精心設計，讓你能輕鬆理解並立即應用於日常中。',
-    '📄 精心打造超過8仟字的PDF電子指南',
+    '📄 精心打造超過 8,000 字的 PDF 電子指南',
     '個人分析解讀',
     '詳細剖析孩子的氣質、節奏、互動偏好等特質，幫助你真正看見孩子的內在世界。',
     '情緒節點解析',
@@ -193,29 +193,29 @@ const expectedSectionText = {
   'value-comparison': [
     '我們的指南為什麼值這個價？',
     '一眼看懂差異',
-    '你買的是一套真正幫你解決親子衝突的實用導航系統。',
+    '你買的是一套協助你理解孩子、陪你面對親子互動衝突的實用導航系統。',
     '產品類型',
     '價格區間',
     '通常內容',
     '我們提供',
     '一般星盤解讀（純命盤）',
-    'NT$600～1200',
+    'NT$600～1,200',
     '解釋行星與星座配置，無生活指導',
     '✅ 客製化分析 + 親子情境應用',
     '教養顧問線上諮詢（60分鐘）',
-    'NT$1800～2500',
+    'NT$1,800～2,500',
     '口頭建議，無書面紀錄、無後續參考',
     '✅ 可反覆閱讀 + 親子互動劇本',
     '星座親子書籍（通用版）',
     'NT$380～680',
     '通則講解，無法應用於個別孩子',
-    '✅ 100%針對你的孩子與家庭配置',
+    '✅ 依你家孩子與家庭配置個別撰寫',
     '客製化占星PDF報告',
-    'NT$1800～6000',
+    'NT$1,800～6,000',
     '偶有模版、缺少教育建議',
     '✅ 整合心理學 + 星座 + 教育策略',
     '本指南',
-    'NT$3980',
+    'NT$3,980',
     '✅ 全客製｜育兒建議',
     '❤️ 是你與孩子的理解橋梁',
   ],
@@ -226,7 +226,7 @@ const expectedSectionText = {
     '掌握互動平衡點',
     '懂得「什麼時候放手，什麼時候給安全感」',
     '有效溝通模式',
-    '擁有親子互動的具體劇本，說對話、做對事',
+    '擁有親子互動的具體參考句型，溝通更有方向',
     '家長閱讀後的感受',
     '很多爸媽看完說：「我終於理解他不是故意頂嘴，而是用他的方式呼救。」',
   ],
@@ -240,8 +240,8 @@ const expectedSectionText = {
     '懂，是比愛更深刻的慈悲。',
     '孩子從來不是「不懂事」，只是用另一種節奏生活。這份指南，讓你能用他的節奏靠近、理解、擁抱。理解之後，行動自然發生。這就是親子之間的真正靠近。',
     '《親子成長指南》，獻給願意陪孩子一起成長的大人。',
-    '看看方案與申請方式',
-    '看看送禮方式',
+    '為自己的孩子申請',
+    '看看方案與送禮方式',
   ],
 };
 
@@ -357,7 +357,7 @@ test('reproduces the original Gamma story in order', async () => {
     assert.ok(next > cursor, `${marker} should appear in source order`);
     cursor = next;
   }
-  for (const phrase of ['不是你沒耐心，只是你沒拿到他的專屬說明書。', '精心打造超過8仟字的PDF電子指南', '懂，是比愛更深刻的慈悲。']) assert.ok(html.includes(phrase), `${phrase} must be retained`);
+  for (const phrase of ['不是你沒耐心，只是你沒拿到他的專屬說明書。', '精心打造超過 8,000 字的 PDF 電子指南', '懂，是比愛更深刻的慈悲。']) assert.ok(html.includes(phrase), `${phrase} must be retained`);
 });
 
 test('routes the story into the gift marketplace without its retired payment form', async () => {
@@ -396,8 +396,11 @@ test('retains every original Gamma section structure', async () => {
   assert.equal((testimonials.match(/<figure\b/gi) ?? []).length, 3);
   assert.equal((method.match(/<li\b/gi) ?? []).length, 4);
   assert.equal((closing.match(new RegExp(lineUrl, 'g')) ?? []).length, 0);
+  assert.equal((closing.match(/href="apply\.html"/g) ?? []).length, 1);
   assert.equal((closing.match(/href="gift\.html#gift-plans"/g) ?? []).length, 1);
-  assert.equal((closing.match(/href="gift\.html#gift-journey-title"/g) ?? []).length, 1);
+  assert.equal((closing.match(/href="gift\.html#gift-journey-title"/g) ?? []).length, 0);
+  assert.match(closing, /<a class="button button-primary" href="apply\.html">為自己的孩子申請<\/a>/);
+  assert.match(closing, /<a class="button button-line" href="gift\.html#gift-plans">看看方案與送禮方式<\/a>/);
 });
 
 test('retains the complete exact comparison-table cell copy', async () => {
@@ -424,4 +427,110 @@ test('retains the exact visible site chrome copy', async () => {
   assert.equal(visibleText(html.match(/<a\b[^>]*class="skip-link"[\s\S]*?<\/a>/i)?.[0] ?? ''), '跳到主要內容');
   assert.equal(visibleText(html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] ?? ''), '指南介紹 送一份祝福 導航者 安心購買 官方 LINE 為自己的孩子申請');
   assert.equal(visibleText(html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? ''), '赫爾墨斯的小宇宙 ，由星學會運營。 星學會有限公司｜統一編號 69708677 astrokidsguide@gmail.com ｜官方 LINE ｜安心購買與服務說明');
+});
+
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const shareImage = 'https://yangjetw.github.io/star-guide/assets/images/hero-parent-child.webp';
+const pageMeta = {
+  'index.html': {
+    canonical: 'https://yangjetw.github.io/star-guide/',
+    title: '親子成長指南｜看見孩子獨特的宇宙 — 赫爾墨斯的小宇宙',
+    description: '專為 3–12 歲孩子量身撰寫的《親子成長指南》客製化 PDF 工具書，從出生資料出發，協助家長理解孩子的氣質、情緒節奏與日常溝通方式。',
+  },
+  'gift.html': {
+    canonical: 'https://yangjetw.github.io/star-guide/gift.html',
+    title: '送一份真正懂孩子的禮物｜赫爾墨斯的小宇宙',
+    description: '把一份真正懂孩子的《親子成長指南》送給在乎的家庭。提供 1 份、2 份與 5 份送禮方案，送禮人無須知道孩子出生時間，由收禮家長親自填寫。',
+  },
+  'apply.html': {
+    canonical: 'https://yangjetw.github.io/star-guide/apply.html',
+    title: '申請前說明｜赫爾墨斯的小宇宙',
+    description: '《親子成長指南》申請前說明：準備孩子與照顧者的出生資料、了解自己用與送禮的差別、資料使用方式，以及付款前需知。',
+  },
+  'payment.html': {
+    canonical: 'https://yangjetw.github.io/star-guide/payment.html',
+    title: '付款說明｜赫爾墨斯的小宇宙',
+    description: '收到《親子成長指南》確認信後，使用街口 TWQR 掃碼付款、回傳邀請碼與付款截圖，以及核對款項後開始製作的說明。',
+  },
+  'navigator.html': {
+    canonical: 'https://yangjetw.github.io/star-guide/navigator.html',
+    title: '導航者計畫｜赫爾墨斯的小宇宙',
+    description: '領航者的獲利，來自幫助他人提高幸福能力；加入導航者同行名單，讓理解走進更多家庭。',
+  },
+  'refund.html': {
+    canonical: 'https://yangjetw.github.io/star-guide/refund.html',
+    title: '安心購買與服務說明｜赫爾墨斯的小宇宙',
+    description: '安心了解親子成長指南的申請、付款、製作、交付、資料保存，以及取消、退款與聯絡方式。',
+  },
+};
+
+test('publishes canonical, Open Graph, and Twitter Card metadata with an absolute share image', async () => {
+  for (const [page, meta] of Object.entries(pageMeta)) {
+    const html = await read(page);
+    const head = html.match(/<head\b[\s\S]*?<\/head>/i)?.[0] ?? '';
+    assert.match(head, new RegExp(`<title>${escapeRegExp(meta.title)}</title>`), `${page} title`);
+    assert.match(head, new RegExp(`<meta\\s+name=["']description["']\\s+content=["']${escapeRegExp(meta.description)}["']`, 'i'), `${page} description`);
+    assert.match(head, new RegExp(`<link\\s+rel=["']canonical["']\\s+href=["']${escapeRegExp(meta.canonical)}["']`, 'i'), `${page} canonical`);
+    for (const [property, value] of [
+      ['og:type', 'website'],
+      ['og:site_name', '赫爾墨斯的小宇宙'],
+      ['og:locale', 'zh_TW'],
+      ['og:url', meta.canonical],
+      ['og:title', meta.title],
+      ['og:description', meta.description],
+      ['og:image', shareImage],
+    ]) {
+      assert.match(head, new RegExp(`<meta\\s+property=["']${property}["']\\s+content=["']${escapeRegExp(value)}["']`, 'i'), `${page} ${property}`);
+    }
+    for (const [name, value] of [
+      ['twitter:card', 'summary_large_image'],
+      ['twitter:title', meta.title],
+      ['twitter:description', meta.description],
+      ['twitter:image', shareImage],
+    ]) {
+      assert.match(head, new RegExp(`<meta\\s+name=["']${name}["']\\s+content=["']${escapeRegExp(value)}["']`, 'i'), `${page} ${name}`);
+    }
+    assert.doesNotMatch(head, /property=["']og:image["'][^>]*content=["'](?!https:\/\/)/i, `${page} og:image must be absolute`);
+    assert.doesNotMatch(head, /name=["']twitter:image["'][^>]*content=["'](?!https:\/\/)/i, `${page} twitter:image must be absolute`);
+    if (page === 'payment.html') assert.match(head, /<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']/i);
+    else assert.doesNotMatch(head, /<meta\s+name=["']robots["']/i, `${page} should stay indexable`);
+  }
+});
+
+test('publishes Organization and Product JSON-LD for the three guide offers', async () => {
+  const html = await read('index.html');
+  const block = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i)?.[0] ?? '';
+  assert.ok(block, 'index.html should include JSON-LD');
+  assert.doesNotMatch(block, /\bsrc\s*=/i);
+  const data = JSON.parse(block.replace(/<\/?script\b[^>]*>/gi, ''));
+  assert.equal(data['@context'], 'https://schema.org');
+  const organization = data['@graph'].find((node) => node['@type'] === 'Organization');
+  const product = data['@graph'].find((node) => node['@type'] === 'Product');
+  assert.equal(organization.name, '星學會有限公司');
+  assert.equal(organization.alternateName, '赫爾墨斯的小宇宙');
+  assert.equal(organization.url, 'https://yangjetw.github.io/star-guide/');
+  assert.equal(organization.email, 'astrokidsguide@gmail.com');
+  assert.equal(product.name, '親子成長指南');
+  assert.equal(product.brand['@type'], 'Brand');
+  assert.equal(product.brand.name, '赫爾墨斯的小宇宙');
+  assert.deepEqual(
+    product.offers.map((offer) => [offer['@type'], offer.name, offer.price, offer.priceCurrency]),
+    [
+      ['Offer', '1 份', '3980', 'TWD'],
+      ['Offer', '2 份', '7600', 'TWD'],
+      ['Offer', '5 份', '17900', 'TWD'],
+    ],
+  );
+});
+
+test('points prepared applicants to the form and explains mobile payment', async () => {
+  const [apply, payment] = await Promise.all([read('apply.html'), read('payment.html')]);
+  const hero = apply.match(/<header\b[^>]*class=["'][^"']*\bpage-hero\b[^"']*["'][\s\S]*?<\/header>/i)?.[0] ?? '';
+  assert.match(hero, /<a class="button button-outline" href="#go-form">已準備好資料，直接前往申請表<\/a>/);
+  assert.match(apply, /<section\b[^>]*\bid=["']go-form["'][^>]*>/);
+  assert.ok(apply.includes('送出申請表後，我們會寄出確認信（內含邀請碼、應付金額與付款說明）；若未在收件匣看到，請先檢查垃圾信件匣，或透過官方 LINE／信箱聯絡我們。收到禮物的家長填完即可，不需要付款。'));
+  const qr = payment.match(/<figure\b[^>]*class=["']pay-qr["'][\s\S]*?<\/figure>/i)?.[0] ?? '';
+  const afterQr = payment.slice(payment.indexOf(qr) + qr.length);
+  assert.match(afterQr, /<p><strong>手機瀏覽怎麼掃碼？<\/strong>長按或截圖儲存上方收款碼圖片，打開支援的支付 App（例如街口支付），點選『掃描』後選擇『從相簿匯入圖片』即可完成付款。<\/p>/);
+  assert.match(payment, /<a href="apply\.html">回到申請前說明<\/a>｜<a href="refund\.html">安心購買與服務說明<\/a>/);
 });
