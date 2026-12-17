@@ -108,12 +108,12 @@ test('keeps semantic brand components and keyboard focus legible', async () => {
 
 test('adds trustworthy metadata and original accessible brand assets', async () => {
   const { html } = await siteFiles();
-  assert.match(html, /<meta\s+name=["']description["']\s+content=["']專為 3–12 歲孩子打造的親子成長指南，協助家長理解孩子的氣質、情緒與互動節奏。["']/i);
+  assert.match(html, /<meta\s+name=["']description["']\s+content=["']專為 3–12 歲孩子量身撰寫的《親子成長指南》客製化 PDF 工具書，從出生資料出發，協助家長理解孩子的氣質、情緒節奏與日常溝通方式。["']/i);
   assert.match(html, /<meta\s+name=["']theme-color["']\s+content=["']#0d142c["']/i);
   assert.match(html, /<meta\s+property=["']og:type["']\s+content=["']website["']/i);
-  assert.match(html, /<meta\s+property=["']og:title["']\s+content=["']親子成長指南｜看見孩子獨特的宇宙["']/i);
-  assert.match(html, /<meta\s+property=["']og:description["']\s+content=["']一份讓你真正懂孩子、可長期使用的親子溝通工具書。["']/i);
-  assert.match(html, /<meta\s+property=["']og:image["']\s+content=["']assets\/images\/hero-parent-child\.webp["']/i);
+  assert.match(html, /<meta\s+property=["']og:title["']\s+content=["']親子成長指南｜看見孩子獨特的宇宙 — 赫爾墨斯的小宇宙["']/i);
+  assert.match(html, /<meta\s+property=["']og:description["']\s+content=["']專為 3–12 歲孩子量身撰寫的《親子成長指南》客製化 PDF 工具書，從出生資料出發，協助家長理解孩子的氣質、情緒節奏與日常溝通方式。["']/i);
+  assert.match(html, /<meta\s+property=["']og:image["']\s+content=["']https:\/\/yangjetw\.github\.io\/star-guide\/assets\/images\/hero-parent-child\.webp["']/i);
   assert.match(html, /<link\s+rel=["']icon["']\s+href=["']assets\/favicon\.svg["']/i);
   for (const asset of ['assets/brand-mark.svg', 'assets/favicon.svg']) {
     assert.ok(existsSync(new URL(asset, root)));
