@@ -17,6 +17,10 @@ const approvedImages = [
   'closing-cosmos-family.webp',
   'guide-preview.webp',
 ];
+const homepageImages = [
+  'hero-parent-child.webp',
+  'required-data-family.webp',
+];
 
 async function publishedTextFiles(directory) {
   const files = [];
@@ -42,11 +46,13 @@ test('ships approved original imagery locally with stable metadata', async () =>
     const asset = new URL(`assets/images/${filename}`, root);
     const assetStat = await stat(asset);
     assert.ok(assetStat.size > 5_000, `${filename} should be a real local image`);
+  }
+  for (const filename of homepageImages) {
     assert.match(html, new RegExp(`src="assets/images/${filename}"`));
   }
   assert.doesNotMatch(html, /(?:imgproxy\.)?gamma\.app/i);
   assert.match(html, /loading="eager"[^>]+fetchpriority="high"/);
-  assert.equal((html.match(/loading="lazy"/g) ?? []).length >= 6, true);
+  assert.equal((html.match(/loading="lazy"/g) ?? []).length >= 1, true);
 });
 
 test('reserves image space and supplies responsive sizing hints', async () => {
@@ -56,11 +62,7 @@ test('reserves image space and supplies responsive sizing hints', async () => {
     assert.match(image, /\bheight="\d+"/i);
   }
   for (const asset of [
-    'concerns-family.webp',
-    'guide-parent-child.webp',
-    'process-wonder.webp',
     'required-data-family.webp',
-    'deliverables-reading.webp',
   ]) {
     const tag = html.match(new RegExp(`<img\\b[^>]*src="assets/images/${asset}"[^>]*>`, 'i'))?.[0] ?? '';
     assert.match(tag, /\bsizes="/i, `${asset} needs responsive sizes`);
@@ -113,147 +115,48 @@ test('loads the warm stylesheet cache key on every public page', async () => {
 
 const orderedMarkers = [
   '《親子成長指南》',
-  '你是否也有這些困惑？',
-  '每個孩子都是獨特的',
-  '我們怎麼做的？',
-  '❌做測驗，❌填問卷，✅只要：',
-  '送給在乎的家庭',
-  '你將得到什麼？',
+  '需要準備的資料',
   '方案價格',
-  '指南帶來的轉變',
-  '家長們的真實心聲',
   '為自己的孩子申請',
 ];
 
 const expectedSectionText = {
   hero: [
+    '赫爾墨斯的小宇宙',
     '《親子成長指南》',
-    '看見孩子獨特的宇宙',
-    '3–12 歲客製 PDF。',
-    '《親子成長指南》是什麼？',
-    '看看方案與申請方式',
+    '給 3–12 歲孩子的家長。這是從出生資料撰寫的客製 PDF 親子指南。',
     '為自己的孩子申請',
-  ],
-  concerns: [
-    '你是否也有這些困惑？',
-    '情緒爆發',
-    '失控？',
-    '潛力未發揮',
-    '沒動力？',
-    '教養方式不適用',
-    '無效？',
-    '內心想法成謎',
-    '在想什麼？',
-    '還沒拿到說明書。',
-  ],
-  'unique-child': [
-    '每個孩子都是獨特的',
-    '3–12 歲工具書。',
-    '個性橋接',
-    '親子差異',
-    '氣質與天賦',
-    '個別解讀',
-    '情緒與衝突',
-    '應對方法',
-  ],
-  method: [
-    '我們怎麼做的？',
-    '🔍 出生資料',
-    '✍️ 占星分析',
-    '🎯 兒童心理學',
-    '寫成指南',
-    '📎 量身定製。',
+    '看看送禮方案',
   ],
   'required-data': [
-    '❌做測驗，❌填問卷，✅只要：',
-    '出生時間',
-    '誤差 ≤ 30 分鐘',
+    '需要準備的資料',
+    '孩子出生時間',
+    '誤差不超過 30 分鐘。',
     '出生地點',
-    '城市即可',
+    '提供城市即可。',
     '孩子暱稱',
-    '不用真名',
+    '不用填真名。',
     '照顧者資料',
-    '一位家長出生資料',
-    '聯絡資料 90 天刪除。出生資料會保存。詳見《安心購買與服務說明》 。',
+    '一位家長的出生資料。',
+    '詳見《安心購買與服務說明》 。',
   ],
-  deliverables: [
-    '你將得到什麼？',
-    '客製 PDF。',
-    '📄 超過 8,000 字',
-    '個人分析解讀',
-    '氣質與節奏',
-    '情緒節點解析',
-    '互動節點',
-    '實用情境範例',
-    '教養建議',
-    '關係節奏圖像',
-    '互動模式',
-    'ℹ️可重讀。',
-  ],
-  'value-comparison': [
+  'gift-bridge': [
     '方案價格',
-    '1 份 NT$3,980｜2 份 NT$7,600｜5 份 NT$17,900',
-    '自己用或送禮。',
-    '產品類型',
-    '價格區間',
-    '通常內容',
-    '我們提供',
-    '星盤解讀',
-    'NT$600～1,200',
-    '命盤',
-    '✅ 客製',
-    '教養諮詢',
-    'NT$1,800～2,500',
-    '口頭',
-    '✅ 可重讀',
-    '親子書籍',
-    'NT$380～680',
-    '通則',
-    '✅ 個別寫',
-    '占星PDF',
-    'NT$1,800～6,000',
-    '模版',
-    '✅ 心理＋星座',
-    '本指南',
-    'NT$3,980',
-    '✅ 全客製',
-    '❤️ 理解',
-  ],
-  transformation: [
-    '指南帶來的轉變',
-    '理解原因',
-    '為什麼',
-    '互動平衡',
-    '放手或靠近',
-    '溝通參考',
-    '句型',
-    '家長閱讀後的感受',
-    '不是故意頂嘴。',
-  ],
-  testimonials: [
-    '家長們的真實心聲',
-    '經同意分享。',
-  ],
-  closing: [
-    '開始申請',
+    '1 份 NT$3,980',
+    '2 份 NT$7,600',
+    '5 份 NT$17,900',
+    '自己用或送禮都可以。',
     '為自己的孩子申請',
-    '懂，是比愛更深刻的慈悲。',
-    '3–12 歲。',
-    '《親子成長指南》。',
-    '為自己的孩子申請',
-    '看看方案與送禮方式',
+    '看看送禮方案',
+    '導航者',
+    '赫爾墨斯的小宇宙，由星學會運營。',
   ],
 };
 
 const section = (html, id) => html.match(new RegExp(`<section\\b[^>]*id="${id}"[\\s\\S]*?<\\/section>`, 'i'))?.[0] ?? '';
 
 const topicPages = {
-  concerns: ['concerns'],
-  'unique-child': ['unique-child'],
   'required-data': ['required-data'],
-  deliverables: ['deliverables'],
-  transformation: ['transformation'],
-  closing: ['closing'],
 };
 
 const topicSection = (html, id) => (topicPages[id] ?? [id]).map((pageId) => section(html, pageId)).join(' ');
@@ -274,8 +177,11 @@ test('groups the story into one semantic brand journey without decorative chapte
   assert.match(main, /^<main\b[^>]*id="main-content"[^>]*>\s*<article\b[^>]*class="brand-story"/i);
   assert.match(main, /<\/article>\s*<\/main>$/i);
 
-  for (const id of ['hero', 'concerns', 'unique-child', 'method', 'required-data', 'gift-bridge', 'deliverables', 'value-comparison', 'transformation', 'testimonials', 'role-journey', 'closing']) {
-    assert.ok(section(main, id), `${id} should remain in the gift journey`);
+  for (const id of ['hero', 'required-data', 'gift-bridge']) {
+    assert.ok(section(main, id), `${id} should remain on the homepage`);
+  }
+  for (const removedId of ['concerns', 'unique-child', 'method', 'deliverables', 'value-comparison', 'transformation', 'testimonials', 'role-journey', 'closing']) {
+    assert.equal(section(main, removedId), '', `${removedId} should be removed from the text-cut homepage`);
   }
 
   for (const retiredId of ['concerns-details', 'unique-child-details', 'required-data-details', 'deliverables-details', 'transformation-details', 'closing-vision']) {
@@ -295,8 +201,6 @@ test('uses professional semantic content patterns and consistent static chrome',
     'class="brand-story"',
     'section-shell editorial-layout',
     'class="fact-list',
-    'class="process-steps"',
-    'class="proof-gallery"',
     'class="action-group"',
   ]) assert.match(homepage, new RegExp(marker, 'i'));
 
@@ -321,17 +225,8 @@ const brandOperatorStatement = '赫爾墨斯的小宇宙，由星學會運營。
 
 test('keeps the guide primary and introduces the three roles only after product proof', async () => {
   const html = await read('index.html');
-  const roleJourney = section(html, 'role-journey');
-  const guideStart = html.indexOf('《親子成長指南》');
-  const testimonials = html.indexOf('家長們的真實心聲');
-  const roles = html.indexOf('三種方式，讓理解繼續發生');
-  assert.ok(guideStart >= 0 && testimonials > guideStart && roles > testimonials);
-  for (const phrase of [
-    '點星者',
-    '領航者',
-    '導航者',
-  ]) assert.ok(roleJourney.includes(phrase), `${phrase} must appear in #role-journey`);
-  assert.doesNotMatch(roleJourney, /<p\b[^>]*class=["'][^"']*\beyebrow\b[^"']*["']/i);
+  assert.ok(html.includes('《親子成長指南》'));
+  assert.match(html, /href="navigator\.html"/);
   assert.ok(html.includes(brandOperatorStatement), 'the homepage needs the exact operator statement');
 });
 
@@ -357,13 +252,13 @@ test('reproduces the original Gamma story in order', async () => {
     assert.ok(next > cursor, `${marker} should appear in source order`);
     cursor = next;
   }
-  for (const phrase of ['還沒拿到說明書。', '超過 8,000 字', '懂，是比愛更深刻的慈悲。']) assert.ok(html.includes(phrase), `${phrase} must be retained`);
+  for (const phrase of ['需要準備的資料', '方案價格', 'NT$3,980']) assert.ok(html.includes(phrase), `${phrase} must be retained`);
 });
 
 test('routes the story into the gift marketplace without its retired payment form', async () => {
   const html = await read('index.html');
   assert.match(html, /href="gift\.html"/);
-  assert.match(html, /送給在乎的家庭/);
+  assert.match(html, /看看送禮方案/);
   assert.doesNotMatch(html, /href="https:\/\/docs[.]google[.]com\/forms/i);
 });
 
@@ -376,50 +271,16 @@ test('retains the complete exact visible copy in every Gamma section', async () 
 
 test('retains every original Gamma section structure', async () => {
   const html = await read('index.html');
-  const uniqueChild = topicSection(html, 'unique-child');
   const requiredData = topicSection(html, 'required-data');
-  const deliverables = topicSection(html, 'deliverables');
-  const comparison = section(html, 'value-comparison');
-  const transformation = topicSection(html, 'transformation');
-  const testimonials = section(html, 'testimonials');
-  const method = section(html, 'method');
-  const closing = topicSection(html, 'closing');
-  assert.match(transformation, /<figure\b[^>]*class="reader-quote"[\s\S]*?<figcaption\b[^>]*class="reader-quote__label">家長閱讀後的感受<\/figcaption>[\s\S]*?<blockquote\b[^>]*class="reader-quote__text">/i);
-  assert.equal((uniqueChild.match(/<li\b/gi) ?? []).length, 3);
+  const prices = section(html, 'gift-bridge');
   assert.equal((requiredData.match(/<li\b/gi) ?? []).length, 4);
-  assert.equal((deliverables.match(/<li\b/gi) ?? []).length, 4);
-  const comparisonHeader = comparison.match(/<thead[\s\S]*?<\/thead>/i)?.[0] ?? '';
-  assert.equal((comparisonHeader.match(/<th\b/gi) ?? []).length, 4);
-  const comparisonBody = comparison.match(/<tbody[\s\S]*?<\/tbody>/i)?.[0] ?? '';
-  assert.equal((comparisonBody.match(/<tr\b/gi) ?? []).length, 5);
-  assert.equal((transformation.match(/<li\b/gi) ?? []).length, 3);
-  assert.equal((testimonials.match(/<figure\b/gi) ?? []).length, 3);
-  assert.equal((method.match(/<li\b/gi) ?? []).length, 4);
-  assert.equal((closing.match(new RegExp(lineUrl, 'g')) ?? []).length, 0);
-  assert.equal((closing.match(/href="apply\.html"/g) ?? []).length, 1);
-  assert.equal((closing.match(/href="gift\.html#gift-plans"/g) ?? []).length, 1);
-  assert.equal((closing.match(/href="gift\.html#gift-journey-title"/g) ?? []).length, 0);
-  assert.match(closing, /<a class="button button-primary" href="apply\.html">為自己的孩子申請<\/a>/);
-  assert.match(closing, /<a class="button button-line" href="gift\.html#gift-plans">看看方案與送禮方式<\/a>/);
-});
-
-test('retains the complete exact comparison-table cell copy', async () => {
-  const html = await read('index.html');
-  const comparison = section(html, 'value-comparison');
-  const cells = [...comparison.matchAll(/<(?:th|td)\b[^>]*>([\s\S]*?)<\/(?:th|td)>/gi)].map((match) => visibleText(match[1]));
-  assert.deepEqual(cells, expectedSectionText['value-comparison'].slice(3));
-});
-
-test('identifies comparison table column and row headers for assistive technology', async () => {
-  const html = await read('index.html');
-  const comparison = section(html, 'value-comparison');
-  const columnHeaders = comparison.match(/<thead[\s\S]*?<\/thead>/i)?.[0].match(/<th\b[^>]*>/gi) ?? [];
-  const rowHeaders = comparison.match(/<tbody[\s\S]*?<\/tbody>/i)?.[0].match(/<th\b[^>]*>/gi) ?? [];
-
-  assert.equal(columnHeaders.length, 4);
-  assert.equal(rowHeaders.length, 5);
-  for (const header of columnHeaders) assert.match(header, /\bscope="col"/i);
-  for (const header of rowHeaders) assert.match(header, /\bscope="row"/i);
+  assert.match(prices, /NT\$3,980/);
+  assert.match(prices, /NT\$7,600/);
+  assert.match(prices, /NT\$17,900/);
+  assert.match(html, /<a class="button button-primary" href="apply\.html">為自己的孩子申請<\/a>/);
+  assert.match(html, /href="gift\.html#gift-plans"/);
+  assert.doesNotMatch(html, /超過 8,000 字/);
+  assert.doesNotMatch(html, /<table\b/i);
 });
 
 test('retains the exact visible site chrome copy', async () => {

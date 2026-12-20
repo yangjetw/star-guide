@@ -33,17 +33,8 @@ test('preserves the Task 1 semantic landmarks and Gamma section flow', async () 
   assert.match(html, /<a[^>]+class=["'][^"']*skip-link[^"']*["'][^>]*href=["']#main-content["']/i);
   const ids = [
     'hero',
-    'concerns',
-    'unique-child',
-    'method',
     'required-data',
     'gift-bridge',
-    'deliverables',
-    'value-comparison',
-    'transformation',
-    'testimonials',
-    'role-journey',
-    'closing',
   ];
   assert.deepEqual([...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((match) => match[1]), ids);
   assert.match(css, /:focus-visible\s*\{[^}]*outline:\s*3px/i);
