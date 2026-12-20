@@ -27,7 +27,7 @@ test('treats only uppercase internal code prefixes as forbidden', () => {
 
 test('describes the gift as a path toward understanding, reconciliation, and family leadership', async () => {
   const html = await readPage('gift.html');
-  assert.ok(html.includes('點星者促成理解與和解；使指南陪伴父母成為自己孩子的領航者。'));
+  assert.ok(html.includes('點星者促成理解與和解。'));
   assert.ok(!html.includes('點星者促成理解開始；真正使用指南陪伴孩子的父母，將成為自己家庭的領航者。'));
 });
 
@@ -95,10 +95,10 @@ test('presents the public gift-card brand and complete delivery contents', async
   assert.match(html, /<title>送一份真正懂孩子的禮物[^<]*<\/title>/);
   assert.match(html, /<h1\b[^>]*>送一份真正懂孩子的禮物<\/h1>/);
   for (const item of [
-    '簡短的送禮申請，以及附有邀請碼和街口支付 TWQR 付款說明的確認信',
-    '給收禮家長填寫製作資料的連結',
-    '資料到齊後約 14 天內完成的客製指南',
-    '指南寄給收禮家長，並通知送禮人；發票開給送禮人',
+    '確認信：邀請碼與街口 TWQR',
+    '收禮家長填表連結',
+    '約 14 天內完成的客製指南',
+    '指南寄收禮家長；發票開送禮人',
   ]) assert.ok(html.includes(item), `${item} must be disclosed`);
 });
 
@@ -106,14 +106,14 @@ test('presents the purchaser as a 點星者 and explains the recipient journey',
   const html = await readPage('gift.html');
   for (const phrase of [
     '點星者',
-    '你送出的不只是一份指南，而是為一個家庭點亮理解的起點。',
+    '你付款，家長填資料。',
     '選擇送禮方案',
     '完成付款並轉出填表連結',
     '收禮家長提供製作資料',
     '取得專屬的客製指南',
-    '五個生命中的牽絆，都能擁有一份專屬指南。',
-    '點進申請說明並填寫簡短送禮申請',
-    '再把付款截圖和邀請碼回覆確認信或傳到官方 LINE，方便我們核對。',
+    '五份指南。',
+    '填申請。確認信附邀請碼與街口 TWQR',
+    '截圖與邀請碼回覆確認信或官方 LINE',
   ]) assert.ok(html.includes(phrase), `${phrase} must be disclosed`);
   assert.equal(html.includes('都有擁有'), false);
 });
@@ -178,11 +178,10 @@ test('presents the navigator page as a concise vision call without publishing a 
   const html = await readPage('navigator.html');
   for (const phrase of [
     '領航者的獲利，來自幫助他人提高幸福能力',
-    '我們想改變的，不只是一段親子關係',
-    '在重要的關係裡被理解，獲得的將是一生感受幸福與好好愛人的能力。',
-    '身邊幾個重要的人，就是我們的全世界',
-    '對平凡的我們而言，世界和平就是少一些誤解與傷害，多一些理解與修復，社會將更安康與和諧。',
-    '我們還不知道這條路最後會長成什麼模樣。但我們知道，理解值得被學習，也值得被帶進更多家庭。如果你也相信，邀請你留下同行意願。',
+    '導航者',
+    '陪伴更多家庭。',
+    '理解值得帶進更多家庭',
+    '留下同行意願。',
     '加入導航者同行名單',
   ]) assert.ok(html.includes(phrase), `${phrase} must appear on the navigator page`);
   for (const phrase of [
