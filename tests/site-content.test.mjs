@@ -122,8 +122,8 @@ const orderedMarkers = [
 
 const expectedSectionText = {
   hero: [
-    '赫爾墨斯的小宇宙',
     '《親子成長指南》',
+    '看見孩子獨特的宇宙',
     '給 3–12 歲孩子的家長。這是從出生資料撰寫的客製 PDF 親子指南。',
     '為自己的孩子申請',
     '看看送禮方案',
