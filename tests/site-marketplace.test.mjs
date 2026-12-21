@@ -104,7 +104,7 @@ test('explains purchase, delivery, privacy, paper invoices, and support without 
     '付款後',
     '若最後無法完成製作，將全額退款。',
     '資料到齊後約 14 天內交付。',
-    'Google 表單、Gmail、LINE、AI 工具',
+    'Google 表單、Gmail、Google Apps Script（寄送確認信，與 Google 表單、Gmail 同屬 Google 服務）、LINE、AI 工具、街口支付（JKOPAY／TWQR，付款）',
     'astrokidsguide@gmail.com',
     '官方 LINE',
   ]) assert.ok(html.includes(phrase), `${phrase} must be disclosed`);

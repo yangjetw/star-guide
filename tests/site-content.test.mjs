@@ -45,6 +45,8 @@ test('ships local imagery, fictional samples, and an unchanged payment QR', asyn
   }
   assert.match(html, /src="assets\/images\/hero-parent-child\.webp"/);
   assert.match(html, /src="assets\/images\/guide-parent-child\.webp"/);
+  assert.match(html, /src="assets\/images\/closing-cosmos-family\.webp"[^>]*loading="eager"/);
+  assert.match(await read('styles.css'), /gift-banner[\s\S]*closing-cosmos-family\.webp/);
   assert.doesNotMatch(html, /required-data-family\.webp/);
   assert.doesNotMatch(await read('apply.html'), /required-data-family\.webp/);
   assert.match(html, /assets\/images\/samples\/sample-shipmap\.webp/);
@@ -134,7 +136,8 @@ test('keeps the redesigned homepage story in reading order', async () => {
     'NT$3,980',
     'NT$7,600',
     'NT$17,900',
-    '資料到齊後約 14 天',
+    '資料到齊後約 14 天內',
+    '用 email 和私人連結寄給你',
     '聯絡資料交付後 90 天刪除',
     '無法完成製作，全額退款',
     '為自己的孩子申請',
@@ -230,6 +233,8 @@ test('points prepared applicants to the form and keeps the payment QR steps', as
   assert.equal((apply.match(/docs\.google\.com\/forms/g) ?? []).length, 1);
   assert.ok(apply.includes('送出申請表後會收到確認信'));
   assert.ok(apply.includes('不適用七日猶豫期'));
+  assert.ok(apply.includes('Google Apps Script（寄送確認信，與 Google 表單、Gmail 同屬 Google 服務）'));
+  assert.ok(apply.includes('街口支付（JKOPAY／TWQR，付款）'));
   assert.match(payment, /assets\/images\/jkos-twqr\.png/);
   assert.ok(payment.includes('1 份 NT$3,980／2 份 NT$7,600／5 份 NT$17,900'));
   assert.ok(payment.includes('付款前都可以取消。'));

@@ -915,6 +915,7 @@ p {
   justify-content: center;
   text-align: center;
   box-shadow: var(--shadow-soft);
+  background: #1b2850 url("assets/images/closing-cosmos-family.webp") center / cover no-repeat;
 }
 
 .gift-banner img {
