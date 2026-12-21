@@ -385,7 +385,7 @@ Create an empty .nojekyll. README.md must contain:
 執行 python -m http.server 4173，開啟 http://localhost:4173。
 
 ## GitHub Pages
-推送到 GitHub 後，在 Settings → Pages 選擇 GitHub Actions，讓 workflow 以乾淨 staging directory 發佈 allowlist 內的網站檔案。發佈後驗證 LINE、付款回報表單、手機版與 FAQ。
+推送到 GitHub 後，在 Settings → Pages 選擇 GitHub Actions，讓 workflow 以乾淨 staging directory 發佈 allowlist 內的網站檔案。發佈後驗證 LINE、付款回報表單、小螢幕版面與 FAQ。
 
 ## 資料邊界
 本站不收集個人資料。付款回報與指南申請由既有 Google Forms 處理；公開原始碼不包含收款帳號。
