@@ -117,7 +117,7 @@ test('loads the warm stylesheet cache key on every public page', async () => {
 
 test('keeps the redesigned homepage story in reading order', async () => {
   const html = await read('index.html');
-  const markers = ['看見孩子獨特的宇宙', '你會拿到什麼', '怎麼拿到', '要準備什麼', '方案價格', '安心購買'];
+  const markers = ['讀懂孩子為什麼那樣反應', '你會拿到什麼', '氣質與天賦解碼', '成長挑戰與引導', '具體生活場景應用', '親子關係與自我成長', '怎麼拿到', '要準備什麼', '方案價格', '安心購買'];
   let cursor = -1;
   for (const marker of markers) {
     const next = html.indexOf(marker, cursor + 1);
@@ -125,7 +125,12 @@ test('keeps the redesigned homepage story in reading order', async () => {
     cursor = next;
   }
   for (const phrase of [
-    '給 3–12 歲孩子家長的客製 PDF 親子指南。',
+    '《親子成長指南》',
+    '為 3–12 歲孩子量身寫的客製 PDF：他的氣質與天賦、情緒容易卡住的地方，還有你們親子相處的具體做法。',
+    '孩子的氣質、節奏和互動偏好，幫你看見他的內在世界。',
+    '孩子情緒容易卡在哪裡，你可以怎麼回應。',
+    '常見教養場景的溝通建議，附可以直接用的參考句子。',
+    '你和孩子之間的互動模式，幫你找到適合你們的相處方式。',
     '孩子出生時間（誤差不超過 30 分鐘）',
     '出生城市',
     '孩子暱稱（不用真名）',
