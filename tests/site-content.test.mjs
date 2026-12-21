@@ -27,14 +27,13 @@ test('defines the zero-install static site package contract', async () => {
   assert.deepEqual(JSON.parse(await read('package.json')), { name: 'parent-star-guide', version: '1.0.0', private: true, scripts: { test: 'node --test' } });
 });
 
-test('ships local imagery, the guide preview, and an unchanged payment QR', async () => {
+test('ships local imagery and an unchanged payment QR', async () => {
   const html = await read('index.html');
   for (const filename of [
     'hero-parent-child.webp',
     'guide-parent-child.webp',
     'deliverables-reading.webp',
     'closing-cosmos-family.webp',
-    'guide-preview.webp',
   ]) {
     const assetStat = await stat(new URL(`assets/images/${filename}`, root));
     assert.ok(assetStat.size > 5_000, `${filename} should be a real local image`);
@@ -42,10 +41,6 @@ test('ships local imagery, the guide preview, and an unchanged payment QR', asyn
   assert.equal(existsSync(new URL('assets/images/samples', root)), false);
   assert.match(html, /src="assets\/images\/hero-parent-child\.webp"/);
   assert.match(html, /src="assets\/images\/guide-parent-child\.webp"/);
-  assert.match(html, /src="assets\/images\/guide-preview\.webp"/);
-  assert.match(html, /alt="《親子成長指南》寶貝仔專輯的目錄預覽"/);
-  assert.match(await read('gift.html'), /src="assets\/images\/guide-preview\.webp"/);
-  assert.match(await read('gift.html'), /alt="《親子成長指南》寶貝仔專輯的目錄預覽"/);
   assert.match(html, /src="assets\/images\/closing-cosmos-family\.webp"[^>]*loading="eager"/);
   assert.match(await read('styles.css'), /gift-banner[\s\S]*closing-cosmos-family\.webp/);
   assert.doesNotMatch(html, /required-data-family\.webp/);
@@ -117,7 +112,7 @@ test('loads the warm stylesheet cache key on every public page', async () => {
 
 test('keeps the redesigned homepage story in reading order', async () => {
   const html = await read('index.html');
-  const markers = ['讀懂孩子', '為什麼那樣反應', '你會拿到什麼', '氣質與天賦解碼', '成長挑戰與引導', '具體生活場景應用', '親子關係與自我成長', '怎麼拿到', '要準備什麼', '方案價格', '安心購買'];
+  const markers = ['讀懂孩子', '為什麼那樣反應', '你會拿到什麼', '指南提綱', '氣質與天賦解碼', '成長挑戰與引導', '具體生活場景應用', '親子關係與自我成長', '怎麼拿到', '要準備什麼', '方案價格', '安心購買'];
   assert.match(html, /<h1 id="hero-title"><span>讀懂孩子<\/span><span>為什麼那樣反應<\/span><\/h1>/);
   let cursor = -1;
   for (const marker of markers) {
@@ -243,6 +238,12 @@ test('points prepared applicants to the form and keeps the payment QR steps', as
   assert.ok(payment.includes('1 份 NT$3,980／2 份 NT$7,600／5 份 NT$17,900'));
   assert.ok(payment.includes('付款前都可以取消。'));
   assert.doesNotMatch(payment, /沒有付款期限/);
+});
+
+test('does not reference the unfinished guide preview image on any HTML page', async () => {
+  for (const page of pages) {
+    assert.doesNotMatch(await read(page), /guide-preview/, `${page} must not reference guide-preview`);
+  }
 });
 
 test('keeps unfinished phone-format and sample wording off every public page', async () => {
