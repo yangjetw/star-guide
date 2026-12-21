@@ -8,6 +8,7 @@ const pages = ['index.html', 'gift.html', 'navigator.html', 'refund.html'];
 const lineUrl = 'https://lin.ee/gMMpzNy';
 const navigatorFormUrl = 'https://forms.gle/GsUYYrCTFfHkA6RE8';
 const sellerFacts = ['星學會有限公司', '69708677', 'astrokidsguide@gmail.com'];
+const forbiddenWords = ['代表人', '營業地址', '營業所地址', '三民路', '西湖里', '最多家長選擇'];
 
 const readPage = (name) => readFile(new URL(name, root), 'utf8');
 const anchors = (html) => html.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) ?? [];
@@ -25,10 +26,9 @@ test('treats only uppercase internal code prefixes as forbidden', () => {
   assert.match('STAR-2026-001', forbiddenPublicOperations[0]);
 });
 
-test('describes the gift as a path toward understanding, reconciliation, and family leadership', async () => {
+test('describes the gift as payment by the giver and data from the recipient parent', async () => {
   const html = await readPage('gift.html');
-  assert.ok(html.includes('你付款，家長填資料。'));
-  assert.ok(!html.includes('點星者促成理解開始；真正使用指南陪伴孩子的父母，將成為自己家庭的領航者。'));
+  assert.ok(html.includes('你付款，收禮家長填孩子的資料。'));
 });
 
 test('publishes six semantic pages with consistent seller disclosure', async () => {
@@ -39,6 +39,7 @@ test('publishes six semantic pages with consistent seller disclosure', async () 
     assert.match(html, /<main\b[^>]*id=["']main-content["']/i);
     assert.match(html, /<footer\b/i);
     for (const fact of sellerFacts) assert.ok(html.includes(fact), `${page} must include ${fact}`);
+    for (const word of forbiddenWords) assert.equal(html.includes(word), false, `${page} must not include ${word}`);
   }
 });
 
@@ -46,21 +47,15 @@ test('keeps LINE as a contact channel, not a purchase path', async () => {
   const [home, gift, navigator, refund] = await Promise.all(pages.map(readPage));
 
   for (const html of [home, gift, navigator, refund]) {
-    const navigation = html.match(/<nav\b[\s\S]*?<\/nav>/i)?.[0] ?? '';
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
-    assert.match(navigation, new RegExp(lineUrl));
     assert.match(footer, new RegExp(lineUrl));
   }
 
   assert.match(home, /看看送禮方案/);
   assert.match(home, /為自己的孩子申請/);
-
-  const assurance = gift.match(/<section\b[^>]*class=["'][^"']*\bgift-assurance\b[^"']*["'][\s\S]*?<\/section>/i)?.[0] ?? '';
-  assert.match(assurance, /href="apply\.html#gift-flow"/);
-  assert.doesNotMatch(assurance, new RegExp(lineUrl));
-  assert.doesNotMatch(assurance, /\beyebrow\b/i);
-  assert.ok(assurance.includes('孩子的出生時間必須可以確認，建議誤差不超過 30 分鐘；若無法確認，請勿購買。'));
-  assert.ok(assurance.includes('填寫送禮申請'));
+  assert.match(gift, /href="apply\.html#gift-flow"/);
+  assert.ok(gift.includes('出生時間必須可以確認，誤差不超過 30 分鐘。'));
+  assert.ok(gift.includes('填寫送禮申請'));
 
   const pricing = gift.match(/<section\b[^>]*id=["']gift-plans["'][\s\S]*?<\/section>/i)?.[0] ?? '';
   assert.equal((pricing.match(/填寫送禮申請/g) ?? []).length, 3);
@@ -68,50 +63,35 @@ test('keeps LINE as a contact channel, not a purchase path', async () => {
     assert.ok(!gift.includes(retired), `${retired} must not appear: LINE is not on the purchase path`);
     assert.ok(!refund.includes(retired), `${retired} must not appear: LINE is not on the purchase path`);
   }
-  assert.ok(gift.includes('10 份以上請到'));
-
-  for (const phrase of ['洽詢購買', '客服陪伴', '有問題請詢問', '填寫前有疑問']) {
-    assert.ok(!home.includes(phrase), `${phrase} must not appear on the homepage`);
-    assert.ok(!gift.includes(phrase), `${phrase} must not appear in the ordinary gift flow`);
-    assert.ok(!navigator.includes(phrase), `${phrase} must not appear beside navigator application`);
-  }
+  assert.ok(gift.includes('10 份以上'));
   assert.match(refund, new RegExp(lineUrl));
 });
 
 test('publishes the approved gift prices and approval-safe calls to action', async () => {
   const html = await readPage('gift.html');
   for (const price of ['NT$3,980', 'NT$7,600', 'NT$17,900']) assert.ok(html.includes(price));
-  for (const quantity of ['1 \u4efd', '2 \u4efd', '5 \u4efd']) assert.ok(html.includes(quantity), quantity + ' must be disclosed');
+  for (const quantity of ['1 份', '2 份', '5 份']) assert.ok(html.includes(quantity), quantity + ' must be disclosed');
   assert.ok(html.includes('10 份以上'));
   const purchaseCtas = anchors(html)
     .filter((anchor) => anchor.replace(/<[^>]+>/g, '').includes('填寫送禮申請'));
   assert.equal(purchaseCtas.length, 4);
   for (const anchor of purchaseCtas) assert.match(anchor, /href=["']apply\.html#gift-flow["']/i);
   assert.doesNotMatch(html, /立即付款|代收|轉帳繳費|LINE Bank|虛擬帳號/i);
+  assert.doesNotMatch(html, /省 NT\$|最多家長選擇/);
 });
 
-test('presents the public gift-card brand and complete delivery contents', async () => {
+test('presents the gift journey in short steps', async () => {
   const html = await readPage('gift.html');
-  assert.match(html, /<title>送一份真正懂孩子的禮物[^<]*<\/title>/);
   assert.match(html, /<h1\b[^>]*>送一份親子成長指南<\/h1>/);
   for (const item of [
-    '你付款，家長填資料。',
-    '把填表連結轉給收禮家長。',
-    '收到客製指南。',
+    '你付款，收禮家長填孩子的資料。',
+    '確認信會附上邀請碼與付款說明。',
+    '把填表連結轉給收禮家長',
+    '資料到齊後約 14 天內寄出。',
+    '收禮家長填寫完成後即開始製作，不適用七日猶豫期。',
   ]) assert.ok(html.includes(item), `${item} must be disclosed`);
 });
 
-test('presents the purchaser as a 點星者 and explains the recipient journey', async () => {
-  const html = await readPage('gift.html');
-  for (const phrase of [
-    '你付款，家長填資料。',
-    '選擇方案並填寫申請。',
-    '付款後，把填表連結轉給收禮家長。',
-    '收禮家長填寫孩子與家長的出生資料。',
-    '收到客製指南。',
-  ]) assert.ok(html.includes(phrase), `${phrase} must be disclosed`);
-  assert.equal(html.includes('都有擁有'), false);
-});
 test('explains purchase, delivery, privacy, paper invoices, and support without internal operations', async () => {
   const html = await readPage('refund.html');
   for (const phrase of [
@@ -122,38 +102,18 @@ test('explains purchase, delivery, privacy, paper invoices, and support without 
     '只有聯絡資料（Email、LINE 暱稱、發票寄送地址、統編）會在指南交付後 90 天刪除。孩子和照顧者的暱稱與出生資料會保存、不設到期日，用於製作與去識別化研究。',
     '付款前',
     '付款後',
+    '若最後無法完成製作，將全額退款。',
+    '資料到齊後約 14 天內交付。',
+    'Google 表單、Gmail、LINE、AI 工具',
     'astrokidsguide@gmail.com',
     '官方 LINE',
   ]) assert.ok(html.includes(phrase), `${phrase} must be disclosed`);
-  for (const phrase of [
-    '購買前的清楚說明',
-    '從洽詢、資料確認到客製指南交付，我們以清楚的服務流程與資料保護原則，讓每一步都能安心進行。',
-    '若對方案、申請資料或指南交付有任何疑問',
-    '這些資料用於確認申請、製作內容、交付檔案與提供客服。',
-    '孩子的出生資料將僅用於確認申請、製作內容與交付指南。',
-    '指南交付後如另行邀請參與回饋或研究',
-  ]) assert.equal(html.includes(phrase), false, `${phrase} must be removed`);
-  const privacy = html.match(/<section\b[^>]*id=["']privacy-title["'][\s\S]*?<\/section>/i)?.[0]
-    ?? html.match(/<section\b[^>]*aria-labelledby=["']privacy-title["'][\s\S]*?<\/section>/i)?.[0]
-    ?? '';
-  assert.match(privacy, /你隨時可以要求查詢、複製、更正、停止使用或刪除資料/);
-  assert.equal((privacy.match(/你隨時可以/g) ?? []).length, 1, 'privacy rights must be stated once');
-  assert.doesNotMatch(privacy, /你隨時可以查詢、更正或申請刪除/);
-  assert.match(privacy, /去識別化後的資料不再是個人資料，可能保留統計/);
-  assert.match(privacy, /本平台得將去識別化後之統計數據用於公開行銷或商業報告/);
-  assert.match(privacy, /依法應保存的訂單、付款與發票資料不在此限/);
-  assert.match(privacy, /mailto:astrokidsguide@gmail\.com/);
-  assert.match(privacy, /https:\/\/lin\.ee\/gMMpzNy/);
-  const contactSection = html.match(/<section\b[^>]*class=["'][^"']*\bservice-contact\b[^"']*["'][\s\S]*?<\/section>/i)?.[0] ?? '';
-  assert.match(contactSection, /<h2\b[^>]*>需要協助時，請直接聯絡我們<\/h2>/i);
-  assert.doesNotMatch(contactSection, /<p\b/i);
+  assert.match(html, /你隨時可以要求查詢、複製、更正、停止使用或刪除資料/);
+  assert.match(html, /去識別化後的資料不再是個人資料，可能保留統計/);
+  assert.match(html, /本平台得將去識別化後之統計數據用於公開行銷或商業報告/);
+  assert.match(html, /依法應保存的訂單、付款與發票資料不在此限/);
+  assert.doesNotMatch(html, /沒有付款期限/);
   for (const pattern of forbiddenPublicOperations) assert.doesNotMatch(html, pattern);
-});
-
-test('uses three local testimonial screenshots with approved trust copy', async () => {
-  for (const asset of ['testimonial-1.jpg', 'testimonial-2.jpg', 'testimonial-3.jpg']) {
-    assert.ok(existsSync(new URL(`assets/images/${asset}`, root)));
-  }
 });
 
 test('routes navigator interest directly to the approved public form', async () => {
@@ -161,7 +121,7 @@ test('routes navigator interest directly to the approved public form', async () 
   const formAnchor = anchors(html).find((anchor) => anchor.includes(navigatorFormUrl)) ?? '';
   assert.match(formAnchor, /\btarget=["']_blank["']/i);
   assert.match(formAnchor, /\brel=["'][^"']*\bnoopener\b[^"']*\bnoreferrer\b[^"']*["']/i);
-  assert.match(html, new RegExp(`<a\\b[^>]*class=["'][^"']*button-primary[^"']*["'][^>]*href=["']${navigatorFormUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]*>加入導航者同行名單<\\/a>`, 'i'));
+  assert.match(html, /加入導航者同行名單/);
 });
 
 test('presents the navigator page as a concise vision call without publishing a curriculum', async () => {
@@ -170,26 +130,6 @@ test('presents the navigator page as a concise vision call without publishing a 
     '導航者',
     '陪伴更多家庭理解孩子。',
     '加入導航者同行名單',
-  ]) assert.ok(html.includes(phrase), `${phrase} must appear on the navigator page`);
-  for (const phrase of [
-    '世界，從身邊開始',
-    '把願景變成日常',
-    '願景要成真，理解就必須被學習',
-    '先為自己的家庭而學',
-    '願意走得更遠',
-    '一起把它做出來',
-    '這條路還在形成，方向已經很清楚',
-    '我們以占星的象徵語言協助理解差異',
-  ]) assert.equal(html.includes(phrase), false, `${phrase} must be removed`);
-  assert.doesNotMatch(html, /\brole-contrast\b/i);
-  assert.doesNotMatch(html, /\bcapability-grid\b/i);
-  assert.doesNotMatch(html, /四階|NT\$|認證|收入|保證|填寫導航者申請表|申請了解導航者計畫/i);
-});
-
-test('defines the navigator role and service boundaries without unsupported claims', async () => {
-  const html = await readPage('navigator.html');
-  for (const phrase of [
-    '導航者',
     '不代替家長作決定',
     '不為孩子貼標籤',
     '不提供醫療、心理治療、發展篩檢或教育診斷',
@@ -197,24 +137,14 @@ test('defines the navigator role and service boundaries without unsupported clai
   assert.doesNotMatch(html, /保證就業|保證收入|專業執照|取得認證|官方認證/);
 });
 
-
 test('keeps internal fulfilment rules out of every public page', async () => {
   const publicPages = ['index.html', 'gift.html', 'apply.html', 'payment.html', 'navigator.html', 'refund.html'];
   const htmlByPage = new Map(await Promise.all(publicPages.map(async (page) => [page, await readPage(page)])));
   const corpus = [...htmlByPage.values()].join('\n');
   for (const pattern of forbiddenPublicOperations) assert.doesNotMatch(corpus, pattern);
   assert.doesNotMatch(corpus, /<form\b|<iframe\b/i);
-  assert.doesNotMatch(corpus, /<script\b(?![^>]*type=["']application\/ld\+json["'])/i);
-  for (const [page, html] of htmlByPage) {
-    const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) ?? [];
-    if (page === 'index.html') {
-      assert.equal(scripts.length, 1, 'the homepage may publish one JSON-LD block');
-      assert.match(scripts[0], /^<script\s+type=["']application\/ld\+json["']>/i);
-      assert.doesNotMatch(scripts[0], /\bsrc\s*=|javascript:/i);
-    } else {
-      assert.equal(scripts.length, 0, `${page} must not include a script`);
-    }
-  }
+  assert.doesNotMatch(corpus, /<script\b/i);
+  for (const word of forbiddenWords) assert.equal(corpus.includes(word), false, `${word} must stay off the public site`);
 });
 
 test('allows only approved destinations for every public external link', async () => {

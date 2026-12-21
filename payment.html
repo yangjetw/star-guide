@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="收到《親子成長指南》確認信後，使用街口 TWQR 掃碼付款、回傳邀請碼與付款截圖，以及核對款項後開始製作的說明。">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="收到確認信後，掃碼完成付款。">
   <meta name="theme-color" content="#0d142c">
+  <title>付款說明｜赫爾墨斯的小宇宙</title>
+  <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://yangjetw.github.io/star-guide/payment.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="赫爾墨斯的小宇宙">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:url" content="https://yangjetw.github.io/star-guide/payment.html">
   <meta property="og:title" content="付款說明｜赫爾墨斯的小宇宙">
-  <meta property="og:description" content="收到《親子成長指南》確認信後，使用街口 TWQR 掃碼付款、回傳邀請碼與付款截圖，以及核對款項後開始製作的說明。">
+  <meta property="og:description" content="收到確認信後，掃碼完成付款。">
   <meta property="og:image" content="https://yangjetw.github.io/star-guide/assets/images/hero-parent-child.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="付款說明｜赫爾墨斯的小宇宙">
-  <meta name="twitter:description" content="收到《親子成長指南》確認信後，使用街口 TWQR 掃碼付款、回傳邀請碼與付款截圖，以及核對款項後開始製作的說明。">
+  <meta name="twitter:description" content="收到確認信後，掃碼完成付款。">
   <meta name="twitter:image" content="https://yangjetw.github.io/star-guide/assets/images/hero-parent-child.webp">
-  <title>付款說明｜赫爾墨斯的小宇宙</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=20261120-1">
 </head>
@@ -26,68 +26,157 @@
   <a class="skip-link" href="#main-content">跳到主要內容</a>
 
   <header class="site-header">
-    <nav class="site-nav" aria-label="主要導覽">
-      <a href="index.html">指南介紹</a>
-      <a href="gift.html">送一份祝福</a>
-      <a href="navigator.html">導航者</a>
-      <a href="refund.html">安心購買</a>
-      <a class="nav-line" href="https://lin.ee/gMMpzNy" target="_blank" rel="noopener noreferrer">官方 LINE</a>
-      <a class="nav-apply" href="apply.html">為自己的孩子申請</a>
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-mark" src="assets/brand-mark.svg" alt="" width="32" height="32">
+        <span class="brand-name">赫爾墨斯的小宇宙</span>
+      </a>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a class="nav-item" href="index.html">指南介紹</a>
+        <a class="nav-item" href="gift.html">送禮</a>
+        <a class="nav-item" href="navigator.html">導航者</a>
+        <a class="nav-item" href="refund.html">安心購買</a>
+        <a class="nav-cta" href="apply.html">申請</a>
+      </nav>
+    </div>
+    <nav class="subnav-bar" aria-label="手機快捷導覽">
+      <div class="subnav-inner">
+        <a href="index.html">指南介紹</a>
+        <a href="gift.html">送禮</a>
+        <a href="navigator.html">導航者</a>
+        <a href="refund.html">安心購買</a>
+      </div>
     </nav>
   </header>
 
-  <main id="main-content" class="brand-page brand-page--policy">
-    <header class="page-hero" aria-labelledby="pay-title">
-      <div class="content-copy">
+  <main id="main-content">
+    <div class="container-narrow stepper-wrap">
+      <ol class="stepper" aria-label="申請進度">
+        <li class="is-done"><span class="stepper-dot">✓</span><span class="stepper-label">填寫申請</span></li>
+        <li class="is-done"><span class="stepper-dot">✓</span><span class="stepper-label">收信確認</span></li>
+        <li class="is-active" aria-current="step"><span class="stepper-dot">3</span><span class="stepper-label">街口付款</span></li>
+        <li><span class="stepper-dot">4</span><span class="stepper-label">專人交付</span></li>
+      </ol>
+    </div>
+
+    <header class="page-header-compact">
+      <div class="container-narrow">
         <p class="eyebrow">付款說明</p>
-        <h1 id="pay-title">收到確認信後，掃碼完成付款</h1>
-        <p>請用街口 TWQR 付款。送禮時，付款後把填表連結轉給收禮家長。</p>
+        <h1>收到確認信後，掃碼完成付款</h1>
       </div>
     </header>
 
-    <section class="content-section" aria-labelledby="pay-before-title">
-      <div class="content-copy">
-        <h2 id="pay-before-title">付款前請先確認</h2>
-        <p class="notice-cooling">自己用：本指南依您提供的出生資料客製製作，付款後即開始製作，不適用七日猶豫期。送禮：收禮家長填寫完成後即開始製作，不適用七日猶豫期。</p>
-        <p>出生時間不確定，請先不要付款。</p>
+    <!-- 付款前確認 -->
+    <section class="section section-paper" style="padding-top:16px;" aria-labelledby="pay-before-title">
+      <div class="container-narrow">
+        <div class="notice-box">
+          <h2 id="pay-before-title" style="font-size:19px;">付款前請先確認</h2>
+          <p>自己用：本指南依您提供的出生資料客製製作，付款後即開始製作，不適用七日猶豫期。送禮：收禮家長填寫完成後即開始製作，不適用七日猶豫期。</p>
+          <p><strong>出生時間不確定，請先不要付款。</strong></p>
+        </div>
       </div>
     </section>
 
-    <section class="content-section" aria-labelledby="qr-title">
-      <div class="content-copy">
-        <h2 id="qr-title">收款碼</h2>
-        <figure class="pay-qr">
-          <img src="assets/images/jkos-twqr.png" alt="赫爾墨斯的小宇宙_社群店 街口 TWQR 收款碼" width="360" loading="lazy">
-          <figcaption>商店名稱：赫爾墨斯的小宇宙_社群店</figcaption>
-        </figure>
-        <p><strong>手機瀏覽怎麼掃碼？</strong>長按或截圖儲存上方收款碼圖片，打開支援的支付 App（例如街口支付），點選『掃描』後選擇『從相簿匯入圖片』即可完成付款。</p>
-        <p><strong>可以掃碼的 App</strong>：街口支付、台灣 Pay、全支付、悠遊付、玉山 Wallet、台新 Pay、iPASS MONEY、ezPay、歐付寶、橘子支付、全盈+PAY、icash Pay。</p>
-        <p><strong>方案金額</strong>：1 份 NT$3,980｜2 份 NT$7,600｜5 份 NT$17,900（以確認信所列為準）。</p>
+    <!-- 置中白底收款碼卡 + 手機三步操作 -->
+    <section class="section section-ivory" aria-labelledby="qr-title">
+      <div class="container-narrow">
+        <div class="qr-card">
+          <h2 id="qr-title" style="font-size:21px;margin-bottom:14px;">街口 TWQR 收款碼</h2>
+          <div class="qr-frame">
+            <img src="assets/images/jkos-twqr.png" alt="赫爾墨斯的小宇宙_社群店 街口 TWQR 收款碼" width="360" height="360" loading="eager" decoding="async">
+          </div>
+          <p class="qr-merchant">商店名稱：赫爾墨斯的小宇宙_社群店</p>
+          <div class="qr-micro-steps">
+            <div class="qr-micro">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <span>1. 存圖或截圖</span>
+            </div>
+            <div class="qr-micro">
+              <span class="icon-box icon-box-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </span>
+              <span>2. 開街口選相簿</span>
+            </div>
+            <div class="qr-micro">
+              <span class="icon-box icon-box-jade" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </span>
+              <span>3. 回傳截圖與邀請碼</span>
+            </div>
+          </div>
+          <p class="qr-apps">支援街口支付、台灣 Pay、全支付、悠遊付、玉山 Wallet、台新 Pay、iPASS MONEY 等 TWQR App。</p>
+        </div>
       </div>
     </section>
 
-    <section class="content-section" aria-labelledby="pay-steps-title">
-      <div class="content-copy">
-        <h2 id="pay-steps-title">付款步驟</h2>
-        <ol class="process-steps">
-          <li>掃描收款碼。</li>
-          <li>輸入方案金額。</li>
-          <li>備註寫<strong>邀請碼</strong>。</li>
-          <li>把<strong>付款截圖</strong>和<strong>邀請碼</strong>回覆確認信，或傳到<a href="https://lin.ee/gMMpzNy" target="_blank" rel="noopener noreferrer">官方 LINE</a>。</li>
-          <li>核對邀請碼和金額。送禮：轉填表連結。</li>
-        </ol>
-        <p class="notice-cooling">只用「邀請碼＋金額」核對，請寫邀請碼。</p>
-        <p>資料到齊後約 14 天內寄出。</p>
-        <p>紙本統一發票。送禮發票開給送禮人。</p>
-        <p><a href="apply.html">回到申請前說明</a>｜<a href="refund.html">安心購買與服務說明</a></p>
+    <!-- 付款四步驟 -->
+    <section class="section section-paper" aria-labelledby="pay-steps-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pay-steps-title">付款步驟</h2>
+        </div>
+        <div class="step-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>掃碼</h3>
+            <p>掃描或從相簿匯入</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>輸入金額</h3>
+            <p>1 份 NT$3,980／2 份 NT$7,600／5 份 NT$17,900</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>備註寫邀請碼</h3>
+            <p>填確認信裡的邀請碼</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">4</span>
+            <h3>回傳截圖和邀請碼</h3>
+            <p>回信或官方 LINE</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 付款期限與交付發票 -->
+    <section class="section section-ivory" aria-label="付款前與交付發票">
+      <div class="container-narrow dual-card-grid">
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="icon-box icon-box-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h2 style="font-size:19px;">付款前</h2>
+          </div>
+          <p style="font-size:15.5px;">付款前都可以取消。</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="icon-box icon-box-jade" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            </span>
+            <h2 style="font-size:19px;">交付與發票</h2>
+          </div>
+          <p style="font-size:15.5px;">資料到齊後約 14 天內寄出；紙本統一發票；送禮發票開給送禮人。</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p><strong>赫爾墨斯的小宇宙</strong>，由星學會運營。</p>
-    <p>星學會有限公司｜統一編號 69708677</p>
-    <p><a href="mailto:astrokidsguide@gmail.com" target="_blank" rel="noopener noreferrer">astrokidsguide@gmail.com</a>｜<a href="https://lin.ee/gMMpzNy" target="_blank" rel="noopener noreferrer">官方 LINE</a>｜<a href="refund.html">安心購買與服務說明</a></p>
+    <div class="container">
+      <div class="footer-brand">
+        <img class="brand-mark" src="assets/brand-mark.svg" alt="" width="28" height="28">
+        <span>赫爾墨斯的小宇宙</span>
+      </div>
+      <p class="footer-meta">星學會有限公司｜統一編號 69708677</p>
+      <p><a href="mailto:astrokidsguide@gmail.com">astrokidsguide@gmail.com</a>｜<a href="https://lin.ee/gMMpzNy" target="_blank" rel="noopener noreferrer">官方 LINE</a>｜<a href="refund.html">安心購買與服務說明</a></p>
+      <p class="footer-meta">有問題或要申訴：<a href="https://lin.ee/gMMpzNy" target="_blank" rel="noopener noreferrer">官方 LINE</a> 或 <a href="mailto:astrokidsguide@gmail.com">astrokidsguide@gmail.com</a></p>
+    </div>
   </footer>
 </body>
 </html>
