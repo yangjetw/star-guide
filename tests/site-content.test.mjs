@@ -27,7 +27,7 @@ test('defines the zero-install static site package contract', async () => {
   assert.deepEqual(JSON.parse(await read('package.json')), { name: 'parent-star-guide', version: '1.0.0', private: true, scripts: { test: 'node --test' } });
 });
 
-test('ships local imagery, fictional samples, and an unchanged payment QR', async () => {
+test('ships local imagery, the guide preview, and an unchanged payment QR', async () => {
   const html = await read('index.html');
   for (const filename of [
     'hero-parent-child.webp',
@@ -39,21 +39,19 @@ test('ships local imagery, fictional samples, and an unchanged payment QR', asyn
     const assetStat = await stat(new URL(`assets/images/${filename}`, root));
     assert.ok(assetStat.size > 5_000, `${filename} should be a real local image`);
   }
-  for (const filename of ['sample-cover.webp', 'sample-shipmap.webp', 'sample-script.webp', 'sample-dashboard.webp']) {
-    const assetStat = await stat(new URL(`assets/images/samples/${filename}`, root));
-    assert.ok(assetStat.size > 5_000, `${filename} should be a converted sample`);
-  }
+  assert.equal(existsSync(new URL('assets/images/samples', root)), false);
   assert.match(html, /src="assets\/images\/hero-parent-child\.webp"/);
   assert.match(html, /src="assets\/images\/guide-parent-child\.webp"/);
+  assert.match(html, /src="assets\/images\/guide-preview\.webp"/);
+  assert.match(html, /alt="《親子成長指南》寶貝仔專輯的目錄預覽"/);
+  assert.match(await read('gift.html'), /src="assets\/images\/guide-preview\.webp"/);
+  assert.match(await read('gift.html'), /alt="《親子成長指南》寶貝仔專輯的目錄預覽"/);
   assert.match(html, /src="assets\/images\/closing-cosmos-family\.webp"[^>]*loading="eager"/);
   assert.match(await read('styles.css'), /gift-banner[\s\S]*closing-cosmos-family\.webp/);
   assert.doesNotMatch(html, /required-data-family\.webp/);
   assert.doesNotMatch(await read('apply.html'), /required-data-family\.webp/);
-  assert.match(html, /assets\/images\/samples\/sample-shipmap\.webp/);
-  assert.match(html, /assets\/images\/samples\/sample-script\.webp/);
-  assert.match(html, /assets\/images\/samples\/sample-dashboard\.webp/);
-  assert.equal((html.match(/虛構示範樣本/g) ?? []).length, 3);
-  assert.match(await read('gift.html'), /虛構示範樣本/);
+  assert.doesNotMatch(html, /虛構示範樣本|左右滑動看 3 頁示範內頁|個人分析解讀|實用情境範例|關係節奏圖像/);
+  assert.doesNotMatch(await read('gift.html'), /虛構示範樣本/);
   const qr = await readFile(new URL('assets/images/jkos-twqr.png', root));
   assert.equal(createHash('sha256').update(qr).digest('hex'), qrHash);
   assert.match(await read('payment.html'), /src="assets\/images\/jkos-twqr\.png"/);

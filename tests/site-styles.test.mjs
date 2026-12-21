@@ -26,10 +26,11 @@ test('defines the redesigned palette and typography', async () => {
 test('keeps the redesigned layout hooks', async () => {
   const [html, css] = await Promise.all([read('index.html'), read('styles.css')]);
   assert.match(html, /class="hero-cosmos"/);
-  assert.match(html, /class="sample-track"/);
+  assert.match(html, /class="guide-preview"/);
   assert.match(html, /class="pricing-grid"/);
   assert.match(css, /\.hero-cosmos\s*\{/);
-  assert.match(css, /\.sample-track\s*\{/);
+  assert.match(css, /\.guide-preview\s*\{/);
+  assert.doesNotMatch(css, /\.sample-/);
   assert.match(css, /\.pricing-grid\s*\{/);
   assert.match(css, /\.btn-primary\s*\{/);
   assert.match(css, /body\s*\{[^}]*overflow-x:\s*(?:clip|hidden)/is);
