@@ -7,11 +7,11 @@
 - 移除主標題上方的「讓理解繼續發生」小字。
 - 暖色背景延伸至瀏覽器左右邊界，不再留下兩側不同色的空白。
 - 三張角色卡、主標題、說明文字與品牌署名維持目前的集中寬度與內容。
-- 手機版保留既有單欄卡片、左右安全留白與無橫向捲動行為。
+- 小螢幕版面保留既有單欄卡片、左右安全留白與無橫向捲動行為。
 
 ## 實作方式
 
-移除 `#role-journey .eyebrow` 標記。桌面版讓 `.section-shell.role-journey` 滿版，並以響應式 `padding-inline` 維持現有內容寬度；手機版沿用既有 section gutter，不擴張內容。
+移除 `#role-journey .eyebrow` 標記。桌面版讓 `.section-shell.role-journey` 滿版，並以響應式 `padding-inline` 維持現有內容寬度；小螢幕版面沿用既有 section gutter，不擴張內容。
 
 ## 驗收
 

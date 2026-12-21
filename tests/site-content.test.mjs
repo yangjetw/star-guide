@@ -50,8 +50,7 @@ test('ships local imagery, the guide preview, and an unchanged payment QR', asyn
   assert.match(await read('styles.css'), /gift-banner[\s\S]*closing-cosmos-family\.webp/);
   assert.doesNotMatch(html, /required-data-family\.webp/);
   assert.doesNotMatch(await read('apply.html'), /required-data-family\.webp/);
-  assert.doesNotMatch(html, /虛構示範樣本|左右滑動看 3 頁示範內頁|個人分析解讀|實用情境範例|關係節奏圖像/);
-  assert.doesNotMatch(await read('gift.html'), /虛構示範樣本/);
+  assert.doesNotMatch(html, /左右滑動看 3 頁示範內頁|個人分析解讀|實用情境範例|關係節奏圖像/);
   const qr = await readFile(new URL('assets/images/jkos-twqr.png', root));
   assert.equal(createHash('sha256').update(qr).digest('hex'), qrHash);
   assert.match(await read('payment.html'), /src="assets\/images\/jkos-twqr\.png"/);
@@ -136,6 +135,7 @@ test('keeps the redesigned homepage story in reading order', async () => {
     'NT$17,900',
     '資料到齊後約 14 天內',
     '用 email 和私人連結寄給你',
+    '客製 PDF',
     '聯絡資料交付後 90 天刪除',
     '無法完成製作，全額退款',
     '為自己的孩子申請',
@@ -237,4 +237,23 @@ test('points prepared applicants to the form and keeps the payment QR steps', as
   assert.ok(payment.includes('1 份 NT$3,980／2 份 NT$7,600／5 份 NT$17,900'));
   assert.ok(payment.includes('付款前都可以取消。'));
   assert.doesNotMatch(payment, /沒有付款期限/);
+});
+
+test('keeps unfinished phone-format and sample wording off every public page', async () => {
+  const banned = [
+    ['手', '機版'].join(''),
+    ['船', '艦'].join(''),
+    ['能源', '配比'].join(''),
+    ['虛構', '示範樣本'].join(''),
+    ['sample', 'shipmap'].join('-'),
+    ['sample', 'script'].join('-'),
+    ['sample', 'dashboard'].join('-'),
+    ['sample', 'cover'].join('-'),
+  ];
+  for (const page of pages) {
+    const html = await read(page);
+    for (const word of banned) assert.equal(html.includes(word), false, `${page} must not contain ${word}`);
+  }
+  const css = await read('styles.css');
+  for (const word of banned) assert.equal(css.includes(word), false, `styles.css must not contain ${word}`);
 });
