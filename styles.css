@@ -405,6 +405,11 @@ p {
   line-height: 1.2;
 }
 
+.hero-cosmos h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
 .hero-lead {
   margin-top: 14px;
   color: rgb(255 255 255 / 88%);
@@ -1225,6 +1230,17 @@ body.has-sticky-bar .site-footer {
 
   .hero-copy {
     text-align: left;
+    container-type: inline-size;
+  }
+
+  .hero-cosmos h1 {
+    white-space: nowrap;
+    font-size: clamp(30px, 8.8cqi, 52px);
+  }
+
+  .hero-cosmos h1 span {
+    display: inline;
+    white-space: normal;
   }
 
   .btn-group {
