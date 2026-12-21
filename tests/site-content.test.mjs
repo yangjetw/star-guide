@@ -32,7 +32,6 @@ test('ships local imagery and an unchanged payment QR', async () => {
   for (const filename of [
     'hero-parent-child.webp',
     'guide-parent-child.webp',
-    'deliverables-reading.webp',
     'closing-cosmos-family.webp',
   ]) {
     const assetStat = await stat(new URL(`assets/images/${filename}`, root));
@@ -238,6 +237,12 @@ test('points prepared applicants to the form and keeps the payment QR steps', as
   assert.ok(payment.includes('1 份 NT$3,980／2 份 NT$7,600／5 份 NT$17,900'));
   assert.ok(payment.includes('付款前都可以取消。'));
   assert.doesNotMatch(payment, /沒有付款期限/);
+});
+
+test('does not reference the physical-book illustration on any HTML page', async () => {
+  for (const page of pages) {
+    assert.doesNotMatch(await read(page), /deliverables-reading/, `${page} must not reference deliverables-reading`);
+  }
 });
 
 test('does not reference the unfinished guide preview image on any HTML page', async () => {
